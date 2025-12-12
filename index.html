@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marbelo Maritime — Senior Dry Bulk Shipbrokers</title>
+  <meta name="description" content="Senior dry-bulk shipbrokers. Voyage & time chartering across Black Sea & East Med. Commercial clarity and operational precision." />
+  <link rel="icon" href="/assets/favicon.ico" />
+  <link rel="stylesheet" href="./src/style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marbelo: {
+              50: '#f7fbfd',
+              100: '#eef7fb',
+              200: '#d7eef6',
+              500: '#1f6b94',
+              700: '#0b3450',
+              gold: '#caa75b'
+            }
+          },
+          fontFamily: {
+            display: ['Poppins','ui-sans-serif','system-ui'],
+            body: ['Inter','ui-sans-serif','system-ui']
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    .video-cover{background:#071422}
+    .glass{background:rgba(255,255,255,0.6);backdrop-filter:blur(6px)}
+    .will-change-transform{will-change:transform,opacity}
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { 
+      opacity: 0; 
+      animation: fadeUp 0.8s ease forwards; 
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .animate-pulse-slow { animation: pulseSlow 8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="antialiased text-gray-900 bg-gradient-to-b from-marbelo-50">
+
+  <header class="fixed inset-x-6 top-2 z-50 pointer-events-none">
+    <div class="mx-auto max-w-8xl pointer-events-auto p-3 rounded-2xl glass border-none border-gray-100 flex items-center justify-between shadow-lg">
+      <div class="flex items-center gap-4">
+        <div id="logoWrap" class="w-60 h-15 flex items-center justify-center">
+          <img src="./public/Marbelo/full logo/Marbelo-logo_black on trans.svg" alt="">
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 pr-3 font-medium tracking-wide">
+        <a href="#about" class="group relative text-[15px] text-black transition-all duration-300 hover:text-marbel-700">
+          <span class="group-hover:opacity-100 opacity-80">About</span>
+          <span class="absolute left-1/2 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-marbel-500 to-marbel-700 transition-all duration-500 group-hover:w-full group-hover:left-0"></span>
+        </a>
+        <a href="#services" class="group relative text-[15px] text-black transition-all duration-300 hover:text-marbel-700">
+          <span class="group-hover:opacity-100 opacity-80">Services</span>
+          <span class="absolute left-1/2 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-marbel-500 to-marbel-700 transition-all duration-500 group-hover:w-full group-hover:left-0"></span>
+        </a>
+        <a href="#regions" class="group relative text-[15px] text-black transition-all duration-300 hover:text-marbel-700">
+          <span class="group-hover:opacity-100 opacity-80">Regions</span>
+          <span class="absolute left-1/2 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-marbel-500 to-marbel-700 transition-all duration-500 group-hover:w-full group-hover:left-0"></span>
+        </a>
+        <a href="#why" class="group relative text-[15px] text-black transition-all duration-300 hover:text-marbel-700">
+          <span class="group-hover:opacity-100 opacity-80">Why</span>
+          <span class="absolute left-1/2 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-marbel-500 to-marbel-700 transition-all duration-500 group-hover:w-full group-hover:left-0"></span>
+        </a>
+        <a href="#contact" class="group relative text-[15px] text-black transition-all duration-300 hover:text-marbel-700">
+          <span class="group-hover:opacity-100 opacity-80">Contact</span>
+          <span class="absolute left-1/2 -bottom-1 w-0 h-[2px] bg-gradient-to-r from-marbel-500 to-marbel-700 transition-all duration-500 group-hover:w-full group-hover:left-0"></span>
+        </a>
+      </nav>
+
+      <button id="mobileBtn" class="md:hidden p-2 rounded-md bg-white border">☰</button>
+    </div>
+  </header>
+
+  <div id="drawer" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity" onclick="toggleDrawer()"></div>
+    <div class="absolute top-24 right-6 w-72 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-100 p-5 transform transition-transform duration-300 ease-out scale-95" id="drawerMenu">
+      <nav class="flex flex-col space-y-3 text-gray-700 font-medium tracking-wide">
+        <a href="#about" onclick="toggleDrawer()" class="py-2 px-3 rounded-xl hover:bg-marbel-50 hover:text-marbel-700 transition-all duration-200">About</a>
+        <a href="#services" onclick="toggleDrawer()" class="py-2 px-3 rounded-xl hover:bg-marbel-50 hover:text-marbel-700 transition-all duration-200">Services</a>
+        <a href="#regions" onclick="toggleDrawer()" class="py-2 px-3 rounded-xl hover:bg-marbel-50 hover:text-marbel-700 transition-all duration-200">Regions</a>
+        <a href="#why" onclick="toggleDrawer()" class="py-2 px-3 rounded-xl hover:bg-marbel-50 hover:text-marbel-700 transition-all duration-200">Why</a>
+        <a href="#contact" onclick="toggleDrawer()" class="py-2 px-3 rounded-xl bg-marbel-600 text-white text-center hover:bg-marbel-700 transition-all duration-200">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="relative h-[100vh] flex items-center justify-center overflow-hidden">
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover brightness-[0.35] contrast-[1.10]">
+      <source src="./public/Unique_and_Rare_Short_4K_Video_Cargo_ship_sailing_full_of_conta.mp4" type="video/mp4">
+    </video>
+
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-transparent"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-8 text-center lg:text-left grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 id="animated-title" class="text-6xl md:text-6xl font-extrabold tracking-tight italic text-white drop-shadow-lg mb-6"></h1>
+        <div id="animated-lines" class="text-white/90 text-xl leading-relaxed space-y-3 max-w-2xl mx-auto lg:mx-0"></div>
+        <div id="cta-buttons" class="opacity-0 mt-10 flex flex-wrap justify-center lg:justify-start gap-4 transition-all duration-1000">
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 border border-white/30 rounded-md text-white hover:bg-white/10 transition">
+            Request Quote
+          </a>
+          <a href="#services" class="inline-flex items-center gap-2 px-6 py-3 border border-white/30 rounded-md text-white hover:bg-white/10 transition">
+            Our Services
+          </a>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex flex-col space-y-5 translate-y-8 opacity-0 transition-all duration-1000 delay-[1500ms]" id="info-cards">
+        <div class="bg-white/10 rounded-xl p-6 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all">
+          <div class="font-semibold text-white text-lg">Global Reach</div>
+          <div class="text-sm text-white/80 mt-1">From the Black Sea to South America, connecting world trade efficiently.</div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all">
+          <div class="font-semibold text-white text-lg">Trusted Network</div>
+          <div class="text-sm text-white/80 mt-1">Access to reliable tonnage — Handysize to Capesize.</div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-6 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all">
+          <div class="font-semibold text-white text-lg">Operational Excellence</div>
+          <div class="text-sm text-white/80 mt-1">24/7 availability ensuring precision in every fixture.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" class="relative py-32 bg-white overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0077b6]/5 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#00b4d8]/5 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <div class="inline-block px-4 py-1 mb-4 rounded-full bg-[#0077b6]/10 text-[#0077b6] text-sm font-semibold tracking-wide uppercase">
+          About Us
+        </div>
+        <h2 class="text-5xl md:text-6xl font-display font-bold text-[#0a1a2f] mb-6 tracking-tight">
+          Independent Maritime Excellence
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          A dynamic shipbroking company built on integrity, expertise, and transparent communication
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+        <div class="space-y-6 will-change-transform">
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Marbelo Maritime is a <span class="font-semibold text-[#0a1a2f]">dynamic and independent shipbroking company</span> specialized in dry bulk chartering, offering tailored solutions to clients worldwide. We operate across all major trade routes — from Asia to South America, West Africa to the Indian Subcontinent, and North America to Europe — with a strong presence in the Black Sea and Mediterranean regions.
+          </p>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Through our network of trusted shipowners, we provide access to a wide range of tonnage — from <span class="font-semibold text-[#0a1a2f]">Handysize to Capesize</span> — enabling us to handle diverse cargo needs and connect reliable tonnage with competitive cargo opportunities in both spot and short-period markets.
+          </p>
+        </div>
+
+        <div class="relative will-change-transform">
+          <div class="bg-gradient-to-br from-[#0077b6] to-[#00b4d8] rounded-3xl p-12 shadow-2xl">
+            <div class="grid grid-cols-2 gap-8 text-white">
+              <div class="text-center">
+                <div class="text-6xl font-bold mb-3 stat-number text-black">24/7</div>
+                <div class="text-base font-semibold text-black">Availability</div>
+              </div>
+              <div class="text-center">
+                <div class="text-6xl font-bold mb-3 stat-number text-black">100%</div>
+                <div class="text-base font-semibold text-black">Independent</div>
+              </div>
+              <div class="text-center">
+                <div class="text-6xl font-bold mb-3 stat-number text-black">Global</div>
+                <div class="text-base font-semibold text-black">Network</div>
+              </div>
+              <div class="text-center">
+                <div class="text-6xl font-bold mb-3 stat-number text-black">Expert</div>
+                <div class="text-base font-semibold text-black">Brokers</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6 max-w-4xl mx-auto will-change-transform">
+        <p class="text-lg text-gray-700 leading-relaxed">
+          As a <span class="font-semibold text-[#0a1a2f]">dependency-free broker</span>, we act without external affiliations or conflicts of interest, safeguarding the commercial and operational goals of each client we represent. Whether serving charterers, shipowners, or traders, we bring market intelligence, commercial precision and deep regional knowledge to every fixture.
+        </p>
+        <p class="text-lg text-gray-700 leading-relaxed">
+          With a focus on <span class="font-semibold text-[#0a1a2f]">long-term relationships and transparent communication</span>, Marbelo Maritime delivers fixtures that are commercially sound and operationally efficient.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="relative py-28 bg-gradient-to-b from-[#f8fafc] via-[#eef3f8] to-[#f9fafb] overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#005f73]/10 blur-[100px] rounded-full"></div>
+      <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#0a9396]/10 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16 will-change-transform">
+        <h2 class="text-5xl font-display font-extrabold text-[#0a1a2f] tracking-tight mb-4">
+          Maritime Expertise
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Precision, experience, and integrity across every aspect of dry bulk chartering and global shipping.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="group feature-card relative bg-white/80 backdrop-blur-md border border-gray-100 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_40px_rgba(0,0,0,0.08)] will-change-transform">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0077b6] to-[#00b4d8] rounded-t-2xl opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+          <div class="p-10">
+            <div class="text-[#0077b6] m-auto mb-5 w-[40px] text-3xl"><img src="./public/svg/anchor-icon-svgrepo-com.svg" alt=""></div>
+            <h3 class="text-2xl font-semibold text-[#0a1a2f] mb-3">Dry Bulk Chartering</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Voyage & time chartering solutions for Handysize to Capesize vessels.  
+              We handle grain, coal, ore, fertilizers, cement, and more — with competitive rates and reliable performance.
+            </p>
+          </div>
+        </div>
+
+        <div class="group feature-card relative bg-white/80 backdrop-blur-md border border-gray-100 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_40px_rgba(0,0,0,0.08)] will-change-transform">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0077b6] to-[#00b4d8] rounded-t-2xl opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+          <div class="p-10">
+            <div class="text-[#0077b6] mb-5 m-auto w-[45px] text-3xl"><img src="./public/svg/shipping.png" alt=""></div>
+            <h3 class="text-2xl font-semibold text-[#0a1a2f] mb-3">For Shipowners</h3>
+            <p class="text-gray-600 leading-relaxed">
+              We provide access to global cargo opportunities via a trusted network of charterers and traders.  
+              Our brokers ensure your vessels are positioned optimally and fixed efficiently.
+            </p>
+          </div>
+        </div>
+
+        <div class="group feature-card relative bg-white/80 backdrop-blur-md border border-gray-100 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_40px_rgba(0,0,0,0.08)] will-change-transform">
+          <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0077b6] to-[#00b4d8] rounded-t-2xl opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+          <div class="p-10">
+            <div class="text-[#0077b6] mb-5 m-auto w-[50px] text-3xl"><img src="./public/svg/icons8-earth-100.png" alt=""></div>
+            <h3 class="text-2xl font-semibold text-[#0a1a2f] mb-3">For Charterers</h3>
+            <p class="text-gray-600 leading-relaxed">
+              We source the right vessel for your operational and commercial needs.  
+              Every fixture is managed with diligence — ensuring compliance, efficiency, and performance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regions" class="relative py-28 bg-gradient-to-b from-[#f8fafc] via-[#eef3f8] to-[#f9fafb] overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-[-150px] w-[600px] h-[600px] bg-[#0077b6]/10 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-[-200px] right-[-150px] w-[500px] h-[500px] bg-[#0a9396]/10 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 text-center">
+      <h2 class="text-4xl font-display font-extrabold text-[#0a1a2f] mb-6 will-change-transform">
+        Regions & Commodities
+      </h2>
+
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed will-change-transform">
+        We maintain a strong presence in the <span class="font-semibold text-[#0a1a2f]">Black Sea</span> and 
+        <span class="font-semibold text-[#0a1a2f]">Mediterranean</span> regions, while actively operating across all major 
+        trade routes — from <span class="font-semibold">South America to Asia, West Africa to the Indian Subcontinent, 
+        and North America to Europe</span>.
+      </p>
+
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed mt-6 will-change-transform">
+        Our fixtures cover a broad range of dry bulk commodities including 
+        <span class="font-semibold">grains, coal, fertilizers, iron ore, cement</span> and other dry cargoes.
+      </p>
+
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-5 gap-6 place-items-center text-gray-600">
+        <div class="flex flex-col items-center will-change-transform">
+          <img class="rounded-3xl" src="./public/svg/BlackSea.svg.png" alt="">
+          <p class="mt-3 font-medium">Black Sea</p>
+        </div>
+        <div class="flex flex-col items-center will-change-transform">
+          <img class="rounded-3xl h-[160px] w-[600px]" src="./public/svg/Mediterranean.svg.png" alt="">
+          <p class="mt-3 font-medium">Mediterranean</p>
+        </div>
+        <div class="flex flex-col items-center will-change-transform">
+          <img class="rounded-3xl w-[150px]" src="./public/svg/west-africa.svg" alt="">
+          <p class="mt-3 font-medium">West Africa</p>
+        </div>
+        <div class="flex flex-col items-center will-change-transform">
+          <img class="rounded-3xl" src="./public/svg/Asie.svg" alt="">
+          <p class="mt-3 font-medium">Asia</p>
+        </div>
+        <div class="flex flex-col items-center will-change-transform">
+          <img class="rounded-3xl h-[170px] w-[300px]" src="./public/svg/atlantic.jpg" alt="">
+          <p class="mt-3 font-medium">Atlantic</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="relative py-32 bg-white overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-[#0077b6]/5 blur-[100px] rounded-full"></div>
+      <div class="absolute bottom-20 left-0 w-[500px] h-[500px] bg-[#00b4d8]/5 blur-[100px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-20 will-change-transform">
+        <div class="inline-block px-4 py-1 mb-4 rounded-full bg-[#0077b6]/10 text-[#0077b6] text-sm font-semibold tracking-wide uppercase">
+          Our Commitment
+        </div>
+        <h2 class="text-5xl md:text-6xl font-display font-bold text-[#0a1a2f] mb-6 tracking-tight">
+          Why Choose Marbelo?
+        </h2>
+        <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          At Marbelo Maritime, we combine commercial expertise with operational diligence. Our approach is defined by four core principles that ensure every fixture is handled with precision, transparency, and reliability — from initial inquiry to final discharge.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="group feature-card bg-white rounded-3xl p-10 shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_50px_rgba(0,0,0,0.1)] border border-gray-100 will-change-transform">
+          <div class="flex items-start gap-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0077b6] to-[#00b4d8] flex items-center justify-center text-white text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300"><img src="./public/svg/reliability.png" alt=""></div>
+            <div>
+              <h3 class="text-2xl font-bold text-[#0a1a2f] mb-3">Reliability</h3>
+              <p class="text-gray-600 leading-relaxed">
+                We identify risks early and provide solutions before they turn into costly problems. Our responsibility does not end at the fixture — we remain engaged, monitoring operations and ensuring compliance with the charter terms.
+              </p>
+            </div>
+            
+          </div>
+          
+        </div>
+         <div class="group feature-card bg-white rounded-3xl p-10 shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_50px_rgba(0,0,0,0.1)] border border-gray-100 will-change-transform">
+          <div class="flex items-start gap-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0077b6] to-[#00b4d8] flex items-center justify-center text-white text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300"><img src="./public/svg/shield.png" alt=""></div>
+            <div>
+              <h3 class="text-2xl font-bold text-[#0a1a2f] mb-3">Safety</h3>
+              <p class="text-gray-600 leading-relaxed">
+                We prioritize vessel safety, making sure she calls only at safe ports and checking all port and berth restrictions in advance.
+              </p>
+            </div>
+            
+          </div>
+          
+        </div>
+         <div class="group feature-card bg-white rounded-3xl p-10 shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_50px_rgba(0,0,0,0.1)] border border-gray-100 will-change-transform">
+          <div class="flex items-start gap-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0077b6] to-[#00b4d8] flex items-center justify-center text-white text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300"><img src="./public/svg/readiness.png" alt=""></div>
+            <div>
+              <h3 class="text-2xl font-bold text-[#0a1a2f] mb-3">Readiness</h3>
+              <p class="text-gray-600 leading-relaxed">
+                We ensure the vessel meets all requirements and is fully prepared for loading and carriage, with particular attention to grain — we know what the grain standard demands.
+              </p>
+            </div>
+            
+          </div>
+          
+        </div>
+         <div class="group feature-card bg-white rounded-3xl p-10 shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_50px_rgba(0,0,0,0.1)] border border-gray-100 will-change-transform">
+          <div class="flex items-start gap-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0077b6] to-[#00b4d8] flex items-center justify-center text-white text-3xl flex-shrink-0 group-hover:scale-110 transition-transform duration-300"><img src="./public/svg/efficacy.png" alt=""></div>
+            <div>
+              <h3 class="text-2xl font-bold text-[#0a1a2f] mb-3">Efficiency</h3>
+              <p class="text-gray-600 leading-relaxed">
+                We value your time — and ours, ensuring efficiency at every step by filtering and verifying all information with accuracy and reliability.
+              </p>
+            </div>
+            
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="mt-[300px] text-center will-change-transform">
+        <div class="inline-block bg-gradient-to-r from-[#0077b6] to-[#00b4d8] rounded-2xl p-12 shadow-2xl transform hover:scale-105 transition-transform duration-300">
+          <p class="text-black text-2xl font-semibold mb-6">Ready to experience the Marbelo difference?</p>
+          <a href="#contact" class="inline-block px-10 py-4  bg-white text-black rounded-xl font-bold hover:bg-gray-50 transition-all shadow-lg text-lg hover:shadow-2xl transform hover:scale-105">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="relative py-32 bg-gradient-to-b from-[#f8fafc] to-white overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#0077b6]/5 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#00b4d8]/5 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-20 animate-fade-up">
+        <h2 class="text-5xl md:text-6xl font-display font-bold text-[#0a1a2f] mb-6 tracking-tight">
+          Contact Marbelo Maritime
+        </h2>
+        <p class="text-gray-600 text-lg leading-relaxed">
+          For fixtures, cargo availability, or market insight — reach our commercial desk.<br>
+          Urgent enquiries are answered immediately via phone or email.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+        <div class="flex flex-col justify-center bg-white backdrop-blur-sm border border-gray-200 rounded-3xl shadow-[0_8px_40px_-10px_rgba(0,0,0,0.12)] p-12 space-y-8 animate-fade-up delay-200 hover:shadow-[0_12px_50px_-10px_rgba(0,0,0,0.15)] transition-all duration-300">
+          <h3 class="text-3xl font-bold text-[#0a1a2f] mb-2">Office Information</h3>
+          <p class="text-gray-600 leading-relaxed text-lg">
+            Independent shipbroking company specializing in dry bulk chartering.<br>
+            Headquartered in London with global operations across all major trade routes.
+          </p>
+          <ul class="space-y-6 text-gray-700">
+            <li class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-br from-[#0077b6] to-[#00b4d8] rounded-xl flex items-center justify-center text-white flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-sm text-gray-500 block mb-1">Email</span>
+                <a href="mailto:info@marbelomaritime.com" class="text-[#0a1a2f] font-semibold text-lg hover:text-[#0077b6] transition">
+                  info@marbelomaritime.com
+                </a>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-br from-[#0077b6] to-[#00b4d8] rounded-xl flex items-center justify-center text-white flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-sm text-gray-500 block mb-1">Phone</span>
+                <span class="font-semibold text-[#0a1a2f] text-lg">+44 20 7946 0010</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-gradient-to-br from-[#0077b6] to-[#00b4d8] rounded-xl flex items-center justify-center text-white flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-sm text-gray-500 block mb-1">Office</span>
+                <span class="font-semibold text-[#0a1a2f] text-lg">London, United Kingdom</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <form id="contactForm" class="flex flex-col justify-center bg-white backdrop-blur-sm border border-gray-200 rounded-3xl shadow-[0_8px_40px_-10px_rgba(0,0,0,0.12)] p-12 space-y-6 animate-fade-up delay-300 hover:shadow-[0_12px_50px_-10px_rgba(0,0,0,0.15)] transition-all duration-300">
+          <h3 class="text-3xl font-bold text-[#0a1a2f] mb-2">Send us a message</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input name="name" required placeholder="Full Name" class="p-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0077b6] focus:border-[#0077b6] focus:outline-none transition-all" />
+            <input name="email" type="email" required placeholder="Email Address" class="p-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0077b6] focus:border-[#0077b6] focus:outline-none transition-all" />
+          </div>
+          <input name="company" placeholder="Company / Role (optional)" class="p-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0077b6] focus:border-[#0077b6] focus:outline-none transition-all" />
+          <textarea name="message" rows="5" required placeholder="Your message or fixture enquiry" class="p-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0077b6] focus:border-[#0077b6] focus:outline-none transition-all resize-none"></textarea>
+
+          <div class="flex flex-col gap-4 mt-6">
+            <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-[#0077b6] to-[#00b4d8] text-black font-bold rounded-xl hover:shadow-xl transition-all shadow-lg text-lg transform hover:scale-105 duration-300">
+              Send Message
+            </button>
+            <p class="text-sm text-gray-500 text-center">
+              Or email directly at 
+              <a href="mailto:info@marbelomaritime.com" class="text-[#0077b6] font-semibold hover:underline transition">info@marbelomaritime.com</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="contactModal" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50 backdrop-blur-sm">
+      <div class="bg-white rounded-3xl p-10 max-w-md w-full text-center shadow-2xl animate-fade-up mx-4">
+        <div class="w-20 h-20 bg-gradient-to-br from-[#0077b6] to-[#00b4d8] rounded-full flex items-center justify-center text-black text-4xl mx-auto mb-6">✓</div>
+        <h3 class="text-3xl font-bold text-black mb-4">Message Sent!</h3>
+        <p class="text-gray-600 text-lg mb-8">Thank you for reaching out. Our brokers will get back to you shortly.</p>
+        <button onclick="closeModal()" class="px-8 py-3 bg-gradient-to-r from-[#0077b6] to-[#00b4d8] text-black rounded-xl hover:shadow-lg transition font-semibold">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENHANCED FOOTER -->
+  <footer class="relative bg-[#0a1a2f] text-white py-20 overflow-hidden border-t-4 border-[#0077b6]">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#0077b6]/5 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#00b4d8]/5 blur-[120px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="md:col-span-2">
+          <div class="flex items-center space-x-3 mb-6">
+            
+            <img src="./public/Marbelo/full logo/Marbelo-logo_white on trans.svg" alt="">
+          </div>
+          <p class="text-white/80 leading-relaxed mb-6 max-w-md text-base">
+            Independent shipbroking excellence. Specialized in global dry bulk chartering with a commitment to integrity, precision, and maritime expertise.
+          </p>
+          <div class="flex items-center space-x-4">
+            <a href="https://www.linkedin.com" target="_blank" class="w-11 h-11 bg-white/10 hover:bg-[#0077b6] rounded-lg flex items-center justify-center transition-all hover:scale-110 duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5V24H0zM8.34 8h4.8v2.2h.07c.67-1.27 2.3-2.6 4.73-2.6 5.06 0 6 3.33 6 7.66V24h-5v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.66 1.8-2.66 3.65V24h-5z"/>
+              </svg>
+            </a>
+            <a href="mailto:info@marbelomaritime.com" class="w-11 h-11 bg-white/10 hover:bg-[#0077b6] rounded-lg flex items-center justify-center transition-all hover:scale-110 duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                <path d="M12 13.065L.045 6.03A1 1 0 0 1 1 4h22a1 1 0 0 1 .955 2.03L12 13.065zM0 8.28l10.385 5.868a2 2 0 0 0 2.23 0L23 8.28V20a2 2 0 0 1-2 2H3a2 2 0 0 1-3-2V8.28z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-xl mb-5 text-white">Quick Links</h4>
+          <nav class="flex flex-col space-y-3 text-white/70 text-base">
+            <a href="#about" class="hover:text-white hover:translate-x-1 transition-all duration-200">About Us</a>
+            <a href="#services" class="hover:text-white hover:translate-x-1 transition-all duration-200">Services</a>
+            <a href="#regions" class="hover:text-white hover:translate-x-1 transition-all duration-200">Regions</a>
+            <a href="#why" class="hover:text-white hover:translate-x-1 transition-all duration-200">Why Us</a>
+            <a href="#contact" class="hover:text-white hover:translate-x-1 transition-all duration-200">Contact</a>
+          </nav>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-xl mb-5 text-white">Contact</h4>
+          <div class="space-y-4 text-white/80 text-base">
+            <p class="font-medium">📍 London, United Kingdom</p>
+            <a href="tel:+442079460010" class="block hover:text-white transition-all duration-200 hover:translate-x-1">📞 +44 20 7946 0010</a>
+            <a href="mailto:info@marbelomaritime.com" class="block hover:text-white transition-all duration-200 hover:translate-x-1">✉️ info@marbelomaritime.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 pt-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/70">
+          <p class="text-base">© <span id="year"></span> Marbelo Maritime Ltd — Senior Dry-Bulk Shipbrokers</p>
+          <div class="flex items-center space-x-6">
+            <a href="#" class="hover:text-white transition text-base">Terms of Service</a>
+            <a href="#" class="hover:text-white transition text-base">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleDrawer(){
+      document.getElementById('drawer').classList.toggle('hidden');
+    }
+    document.getElementById('mobileBtn').addEventListener('click', toggleDrawer);
+
+    const title = "Marbelo Maritime";
+    const h1 = document.getElementById("animated-title");
+    for (let i = 0; i < title.length; i++) {
+      const span = document.createElement("span");
+      span.textContent = title[i] === " " ? "\u00A0" : title[i];
+      span.style.opacity = 0;
+      span.style.display = "inline-block";
+      span.style.transform = "translateY(12px) scale(0.95)";
+      span.style.transition = "all 0.5s cubic-bezier(0.19,1,0.22,1)";
+      h1.appendChild(span);
+      setTimeout(() => {
+        span.style.opacity = 1;
+        span.style.transform = "translateY(0) scale(1)";
+      }, i * 75);
+    }
+
+    const lines = [
+      "Independent Shipbroking Excellence.",
+      "Specialized in Global Dry Bulk Chartering.",
+      "Driven by Integrity, Insight, and Maritime Expertise."
+    ];
+    const container = document.getElementById("animated-lines");
+    lines.forEach((line, index) => {
+      const div = document.createElement("div");
+      div.textContent = line;
+      div.className = "opacity-0 translate-y-3 transition-all duration-700";
+      container.appendChild(div);
+      setTimeout(() => {
+        div.classList.remove("opacity-0", "translate-y-3");
+      }, 1200 + index * 600);
+    });
+
+    setTimeout(() => {
+      document.getElementById("cta-buttons").classList.remove("opacity-0");
+    }, 2800);
+
+    setTimeout(() => {
+      document.getElementById("info-cards").classList.remove("opacity-0", "translate-y-8");
+    }, 3200);
+
+    gsap.registerPlugin(ScrollTrigger);
+    
+    gsap.utils.toArray('.will-change-transform').forEach((el) => {
+      gsap.from(el, {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    const form = document.getElementById('contactForm');
+    const modal = document.getElementById('contactModal');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      form.reset();
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
+          
+
+        
+
+        
+
+     
